@@ -32,6 +32,17 @@ class Order
         return null;
     }
 
+    public function setDelivery(DeliveryMethod $method, string $adress = ''): ?string
+    {
+        if ($this->status !== 'Новый'){return 'Выбрать доставку можно только для нового заказа';}
+        if ($method->needsCourier && trim($adress) === '') { return 'Введите адрес доставки';}
+        $this->method = $method;
+        $this->adress = $method->needsCourier ? trim($adress) : '';
+        $this->courier = null;
+        return null;
+
+    }
+
     public function totalItems(): int
     {
         $amount = 0;
