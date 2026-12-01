@@ -11,7 +11,7 @@ abstract class DeliveryMethod
     protected string $deliveryTime = '';
     public bool  $needsCourier = true;
 
-    public function price(): int
+    public function deliveryPrice(): int
     {
         return $this->deliveryCost;
     }
