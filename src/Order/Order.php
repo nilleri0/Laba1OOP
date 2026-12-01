@@ -34,8 +34,12 @@ class Order
 
     public function setDelivery(DeliveryMethod $method, string $adress = ''): ?string
     {
-        if ($this->status !== 'Новый'){return 'Выбрать доставку можно только для нового заказа';}
-        if ($method->needsCourier && trim($adress) === '') { return 'Введите адрес доставки';}
+        if ($this->status !== 'Новый') {
+            return 'Выбрать доставку можно только для нового заказа';
+        }
+        if ($method->needsCourier && trim($adress) === '') {
+            return 'Введите адрес доставки';
+        }
         $this->method = $method;
         $this->adress = $method->needsCourier ? trim($adress) : '';
         $this->courier = null;
@@ -54,5 +58,30 @@ class Order
         }
         return $amount;
 
+    }
+
+    public function details(): string
+    {
+        $lines = ["Заказ номер {$this->number} | {$this->client->name} | {$this->status}"];
+
+        foreach ($this->items as $item) {
+            $lines[] = "{$item->name} | {$item->count} * {$item->price} = {$item->cost()} руб.";
+        }
+        if ($this->method !== null) {
+            $lines[] = "{$this->method->name} : {$this->method->deliveryPrice()} руб. ";
+            if ($this->method->getDeliveryTime() !== '') {
+                $lines[] = 'Срок: ' . $this->method->getDeliveryTime();
+            }
+        }
+
+        if ($this->adress !== '') {
+            $lines[] = 'Адрес: ' . $this->adress;
+        }
+
+        if ($this->courier !== null) {
+            $lines[] = 'Курьер: ' . $this->courier->name;
+        }
+        $lines[] = 'Итого: ' . $this->totalItems() . ' руб.';
+        return implode(PHP_EOL, $lines);
     }
 }
