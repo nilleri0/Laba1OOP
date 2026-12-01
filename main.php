@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use src\Delivery\Standard;
+
 require_once __DIR__ . '/src/Delivery/DeliveryMethod.php';
 require_once __DIR__ . '/src/Delivery/Standard.php';
 require_once __DIR__ . '/src/Delivery/Express.php';
@@ -13,4 +15,6 @@ require_once __DIR__ . '/src/Order/Order.php';
 require_once __DIR__ . '/src/Order/OrderService.php';
 require_once __DIR__ . '/src/ConsoleApp.php';
 
+$standart = new Standard();
+echo $standart->name . ': ' . $standart->price() . ' руб.' . PHP_EOL;
 

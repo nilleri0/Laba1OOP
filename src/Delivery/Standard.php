@@ -2,7 +2,8 @@
 
 namespace src\Delivery;
 
-class Standard
+class Standard extends DeliveryMethod
 {
-
+    public string $name = 'Стандартная доставка';
+    protected int $deliveryCost = 200;
 }
