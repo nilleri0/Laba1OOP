@@ -9,7 +9,7 @@ class OrderService
 {
     public array $orders = [];
 
-    public function created(Client $client, array $items): array
+    public function create(Client $client, array $items): array
     {
         if ($client->name === '') {
             return [null, "Введите имя клиента"];
