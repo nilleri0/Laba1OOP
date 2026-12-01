@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use src\Delivery\Express;
 use src\Delivery\Standard;
 
 require_once __DIR__ . '/src/Delivery/DeliveryMethod.php';
@@ -17,4 +18,7 @@ require_once __DIR__ . '/src/ConsoleApp.php';
 
 $standart = new Standard();
 echo $standart->name . ': ' . $standart->price() . ' руб.' . PHP_EOL;
+
+$express = new Express();
+echo $express->name . ': ' . $express->price() . ' руб.' . PHP_EOL;
 

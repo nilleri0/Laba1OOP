@@ -8,9 +8,14 @@ abstract class DeliveryMethod
 {
     public string $name = '';
     protected int $deliveryCost = 0;
+    protected string $deliveryTime = '';
 
     public function price(): int
     {
         return $this->deliveryCost;
+    }
+
+    public function getDeliveryTime(): string{
+        return $this->deliveryTime;
     }
 }
