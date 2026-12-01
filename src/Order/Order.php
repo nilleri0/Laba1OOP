@@ -47,6 +47,43 @@ class Order
 
     }
 
+    public function assign(Courier $courier): ?string
+    {
+        if ($this->status !== 'Новый') {
+            return 'Назначать курьера можно только для нового заказа.';
+        }
+        if ($this->method === null) {
+            return 'Сначала выберите способ доставки.';
+        }
+        if (!$this->method->needsCourier) {
+            return 'Для самовывоза курьер не нужен.';
+        }
+        if ($courier->name === '') {
+            return 'Введите имя курьера.';
+        }
+        $this->courier = $courier;
+        return null;
+    }
+
+    public function advance(): ?string
+    {
+        if ($this->status === 'Новый') {
+            if (count($this->items) === 0 || $this->method === null) {
+                return 'Добавьте товары и выберите способ доставки.';
+            }
+            if ($this->method->needsCourier && $this->courier === null) {
+                return 'Сначала назначьте курьера.';
+            }
+            $this->status = $this->method->needsCourier ? 'В пути' : 'Готов к выдаче';
+        } elseif ($this->status === 'В пути' || $this->status === 'Готов к выдаче') {
+            $this->status = 'Получен';
+        } else {
+            return 'Заказ уже получен.';
+        }
+        return null;
+    }
+
+
     public function totalItems(): int
     {
         $amount = 0;

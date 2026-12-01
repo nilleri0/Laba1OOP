@@ -6,6 +6,7 @@ use src\Delivery\Express;
 use src\Delivery\Pickup;
 use src\Delivery\Standard;
 use src\Order\Client;
+use src\Order\Courier;
 use src\Order\Item;
 use src\Order\Order;
 
@@ -20,16 +21,12 @@ require_once __DIR__ . '/src/Order/Order.php';
 require_once __DIR__ . '/src/Order/OrderService.php';
 require_once __DIR__ . '/src/ConsoleApp.php';
 
-$standart = new Standard();
-echo $standart->name . ': ' . $standart->deliveryPrice() . ' руб.' . PHP_EOL;
-
-$express = new Express();
-echo $express->name . ': ' . $express->deliveryPrice() . ' руб.' . PHP_EOL;
-
-$pickup = new Pickup();
-echo 'Нужен курьер: ' . ($pickup->needsCourier ? 'да' : 'нет') . PHP_EOL;
-
 $order = new Order(1, new Client('Саша'));
-echo ($order->addItem(new Item("Футболка",2000, 1)) ?? 'ok') . PHP_EOL;
-echo ($order->addItem(new Item("Шорты",2000, 1)) ?? 'ok') . PHP_EOL;
-echo 'Сумма: ' . $order->totalItems() . PHP_EOL;
+$order->addItem(new Item('Тетрадь', 80, 2));
+$order->setDelivery(new Express(), 'Профессора Попова 5');
+echo ($order->advance() ?? 'ок') . PHP_EOL;
+echo ($order->assign(new Courier('Тимур')) ?? 'ок') . PHP_EOL;
+echo ($order->advance() ?? 'ок') . PHP_EOL;
+echo ($order->advance() ?? 'ок') . PHP_EOL;
+echo ($order->advance() ?? 'ок') . PHP_EOL;
+echo $order->details() . PHP_EOL;
