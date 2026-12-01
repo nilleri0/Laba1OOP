@@ -9,6 +9,7 @@ abstract class DeliveryMethod
     public string $name = '';
     protected int $deliveryCost = 0;
     protected string $deliveryTime = '';
+    public bool  $needsCourier = true;
 
     public function price(): int
     {

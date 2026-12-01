@@ -2,10 +2,9 @@
 
 namespace src\Delivery;
 
-class Pickup
+class Pickup extends DeliveryMethod
 {
-    public string $name = 'Стандартная доставка';
-    protected int $deliveryCost = 200;
-    protected string $deliveryTime = 'На следующий день';
-
+    public string $name = 'Самовывоз';
+    protected int $deliveryCost = 0;
+    public bool $needsCourier = false;
 }
