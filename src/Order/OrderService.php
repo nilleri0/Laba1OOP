@@ -25,7 +25,7 @@ class OrderService
             }
         }
         $this->orders[] = $order;
-        return [null, $order];
+        return [$order, null];
     }
 
 }
